@@ -110,3 +110,11 @@ ul.pts li b { color: var(--text); }
 
 footer { padding: 48px 0 64px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 0 26px; }
+.gallery figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.gallery img { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
+.gallery figcaption { font-size: 12px; color: var(--muted); padding: 7px 10px; }
+@media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .gallery { grid-template-columns: 1fr; } }
