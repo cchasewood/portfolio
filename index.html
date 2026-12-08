@@ -152,8 +152,15 @@
 </footer>
 
 <script>
-const tr=document.getElementById('track');
-for(const b of document.querySelectorAll('.show .nav'))b.addEventListener('click',()=>{const w=tr.querySelector('.slide').getBoundingClientRect().width+24;tr.scrollBy({left:w*b.dataset.d,behavior:'smooth'})});
+const tr=document.getElementById('track'),og=[...tr.children],n=og.length;
+const cl=s=>{const c=s.cloneNode(true),i=c.querySelector('img');c.setAttribute('aria-hidden','true');c.tabIndex=-1;i.loading='lazy';i.removeAttribute('fetchpriority');return c};
+tr.prepend(...og.map(cl));tr.append(...og.map(cl));
+const mid=()=>og[0].offsetLeft-(tr.clientWidth-og[0].offsetWidth)/2,W=()=>tr.children[2*n].offsetLeft-og[0].offsetLeft;
+const wrap=()=>{const d=tr.scrollLeft-mid(),w=W();if(d>w/2)tr.scrollLeft-=w;else if(d<-w/2)tr.scrollLeft+=w};
+tr.scrollLeft=mid();
+if('onscrollend' in window)tr.addEventListener('scrollend',wrap);else{let t;tr.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(wrap,150)})}
+const at=()=>{const c=tr.scrollLeft+tr.clientWidth/2,k=[...tr.children];let i=0;k.forEach((s,j)=>{if(Math.abs(s.offsetLeft+s.offsetWidth/2-c)<Math.abs(k[i].offsetLeft+k[i].offsetWidth/2-c))i=j});return i};
+for(const b of document.querySelectorAll('.show .nav'))b.addEventListener('click',()=>{const s=tr.children[at()+ +b.dataset.d];if(s)tr.scrollTo({left:s.offsetLeft-(tr.clientWidth-s.offsetWidth)/2,behavior:'smooth'})});
 for(const el of document.querySelectorAll('.yt[data-id]')){
   el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Play video');
   const go=()=>{if(el.classList.contains('on'))return;el.classList.add('on');

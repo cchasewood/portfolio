@@ -87,10 +87,10 @@ footer p{margin:0 0 8px}
 .mast{padding:72px 0 28px}
 .frame{padding:40px 40px 8px}
 .show{position:relative;margin:0 0 40px}
-.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(28px,calc((100vw - 980px)/2));
-  padding:8px max(28px,calc((100vw - 980px)/2)) 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track{position:relative;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:8px 0 18px;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.slide{position:relative;flex:0 0 min(980px,86vw);aspect-ratio:16/9;scroll-snap-align:start;border:0;outline:1px solid var(--rule);outline-offset:6px;background:#000;overflow:hidden}
+.slide{position:relative;flex:0 0 min(980px,86vw);aspect-ratio:16/9;scroll-snap-align:center;border:0;outline:1px solid var(--rule);outline-offset:6px;background:#000;overflow:hidden}
 .slide img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .6s ease;filter:saturate(.9) brightness(.9)}
 .slide:hover img{transform:scale(1.025);filter:saturate(1) brightness(1)}
 .slide::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(8,6,4,.85))}
@@ -98,7 +98,7 @@ footer p{margin:0 0 8px}
 .slide .cap b{font-weight:400;font-size:clamp(24px,3.4vw,36px);line-height:1.1}
 .slide .cap i{font-style:normal;color:var(--gilt-2);font-variant:small-caps;letter-spacing:.1em;text-transform:lowercase;font-size:14px;margin-top:4px}
 .show .nav{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:rgba(11,9,7,.6);color:var(--ink);font:28px/1 var(--serif);cursor:pointer}
-.show .prev{left:max(8px,calc((100vw - 980px)/2 - 60px))}.show .next{right:max(8px,calc((100vw - 980px)/2 - 60px))}
+.show .prev{left:max(8px,calc((100vw - min(980px,86vw))/2 - 60px))}.show .next{right:max(8px,calc((100vw - min(980px,86vw))/2 - 60px))}
 .show .nav:hover{border-color:var(--gilt)}
 .show .tally{text-align:center}
 @media(max-width:700px){.show .nav{display:none}}
